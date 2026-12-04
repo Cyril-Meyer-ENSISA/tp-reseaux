@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>TP Réseaux</title>
+
+    <style>
+        body {
+            font-family: "Segoe UI", Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        h1 {
+            border-bottom: 1px solid #d1d9e0;
+            padding-bottom: 10px;
+        }
+
+        input, button {
+            padding: 8px 12px;
+            border: 1px solid #d1d9e0;
+            border-radius: 6px;
+        }
+
+        button {
+            color: white;
+            background: #2da44e;
+            border-color: #2da44e;
+            cursor: pointer;
+        }
+
+        a {
+            color: #0969da;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+<main>
+    <h1>TP Réseaux</h1>
+
+    <h2>Découverte des Réseaux</h2>
+
+    <p>Mot de passe du TP :</p>
+
+    <input type="password" id="password" placeholder="Mot de passe">
+    <button onclick="unlockTP()">Débloquer</button>
+
+    <p id="message" style="color: #cf222e; font-size: 14px;"></p>
+
+    <ul>
+        <li id="tp1" hidden>
+            <a href="tp.1-decouverte-cmd.html">TP1 - Découverte</a>
+        </li>
+        <li id="tp2" hidden>
+            <a href="tp.2-client-server.html">TP2 - Client / Serveur</a>
+        </li>
+        <li id="tp3" hidden>
+            <a href="tp.3-sockets.html">TP3 - Sockets</a>
+        </li>
+    </ul>
+</main>
+
+<script>
+function unlockTP() {
+    const password = document.getElementById("password").value;
+
+    // Coucou petit malin !
+    // Si tu lis ce commentaire, c'est que tu as inspecté le code.
+    // Bravo pour ta curiosité, c'est une excellente qualité pour un informaticien !
+    // Mais chut... laisse les autres découvrir les TP à leur rythme ;)
+
+    const passwords = {
+        "coucou": 1,
+        "cestpasfaux": 2,
+        "salsifi": 3
+    };
+
+    const level = passwords[password];
+
+    if (level) {
+        for (let i = 1; i <= level; i++) {
+            document.getElementById("tp" + i).hidden = false;
+        }
+        document.getElementById("message").textContent = "";
+    } else {
+        document.getElementById("message").textContent = "Mot de passe incorrect !";
+    }
+}
+
+document.getElementById("password").addEventListener("keydown", function(event) {
+    if (event.key === "Enter") unlockTP();
+});
+</script>
+
+</body>
+</html>
